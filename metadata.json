@@ -1,0 +1,6 @@
+{
+  "name": "Pot — Minimal Budget Widget",
+  "description": "Native Android Kotlin & Jetpack Compose monthly budget tracker driven by a dark translucent glass home screen widget, with floating numpad/voice overlays, bank notification listener, GitHub auto-updater, and interactive preview.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

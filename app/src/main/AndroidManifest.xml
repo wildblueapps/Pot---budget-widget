@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Strictly used for GitHub Releases auto-updater -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Requested dynamically only when user taps Mic button -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Required to launch native package installer for sideloaded APK updates -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Required on Android 13+ to display bank transaction confirm notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Allow discovering installed finance apps for Notification Listener picker -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <package android:name="com.google.android.apps.walletnfcrel" />
+        <package android:name="com.barclays.android.barclaysmobilebanking" />
+        <package android:name="com.chase.intl" />
+        <package android:name="com.americanexpress.android.acctsvcs.uk" />
+        <package android:name="co.uk.getmondo" />
+        <package android:name="com.starlingbank.android" />
+        <package android:name="com.revolut.revolut" />
+        <package android:name="com.grppl.android.shell.CMBlloydsTSB73" />
+        <package android:name="uk.co.hsbc.hsbcukmobilebanking" />
+        <package android:name="com.rbs.mobile.android.natwest" />
+    </queries>
+
+    <application
+        android:name=".BudgetApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BudgetWidget"
+        tools:targetApi="35">
+
+        <!-- Main Activity: Transaction Log & Settings -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.BudgetWidget"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Transparent Floating Numpad Overlay -->
+        <activity
+            android:name=".overlay.FloatingNumpadActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:theme="@style/Theme.BudgetWidget.TransparentOverlay"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Transparent Floating Voice Dictation Overlay -->
+        <activity
+            android:name=".overlay.FloatingVoiceActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:theme="@style/Theme.BudgetWidget.TransparentOverlay" />
+
+        <!-- Home Screen AppWidgetProvider (RemoteViews) -->
+        <receiver
+            android:name=".widget.BudgetWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.budgetwidget.app.ACTION_QUICK_ADD" />
+                <action android:name="com.budgetwidget.app.ACTION_UNDO_LAST" />
+                <action android:name="com.budgetwidget.app.ACTION_REFRESH" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/budget_widget_info" />
+        </receiver>
+
+        <!-- Notification Listener Confirm/Ignore Action Receiver -->
+        <receiver
+            android:name=".service.NotificationActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.budgetwidget.app.ACTION_NOTIF_DEDUCT" />
+                <action android:name="com.budgetwidget.app.ACTION_NOTIF_IGNORE" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Optional Bank / Google Wallet Notification Listener -->
+        <service
+            android:name=".service.BankNotificationListenerService"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- FileProvider for APK self-update installer and Crash Log .txt sharing -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>

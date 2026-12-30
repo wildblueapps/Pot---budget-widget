@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Budget Tracker</string>
+    <string name="widget_name">Budget Tracker • Monthly Pot</string>
+    <string name="widget_description">Minimal dark-mode monthly budget pot with pacing bar, quick-add chips, and voice spend capture.</string>
+    <string name="notification_listener_label">Budget Tracker Bank Capture</string>
+</resources>
