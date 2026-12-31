@@ -61,7 +61,7 @@ class BudgetWidgetProvider : AppWidgetProvider() {
 
             BudgetWidgetUpdater.ACTION_REFRESH,
             Intent.ACTION_DATE_CHANGED,
-            Intent.ACTION_TIME_SET -> {
+            Intent.ACTION_TIME_CHANGED -> {
                 runAsync(context) {
                     app.repository.checkAndRolloverCycleIfNeeded()
                     BudgetWidgetUpdater.updateAllWidgets(context)
